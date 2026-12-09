@@ -6,5 +6,12 @@ data "azurerm_platform_image" "platform_image_lookup" {
   publisher = each.value.publisher
   sku       = each.value.sku
   version   = each.value.version
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
